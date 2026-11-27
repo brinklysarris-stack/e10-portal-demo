@@ -1,0 +1,307 @@
+/*!
+ * Weaver e10 门户首页 HTML 组件 · portal-widget.css  v1.0.0
+ * 作用域：所有选择器均以 .e10-portal-root 开头 —— 不污染宿主页面，
+ *         同时抵御宿主 AntD / 全局 reset 的标签级样式（* / ul / p / a / table / button / input ...）。
+ * 零外部依赖：无 CDN、无 Web 字体、无外链图片。
+ */
+
+/* ---------- 1. 作用域内防御性 reset ---------- */
+.e10-portal-root,
+.e10-portal-root *,
+.e10-portal-root *::before,
+.e10-portal-root *::after { box-sizing: border-box; }
+
+.e10-portal-root * {
+  margin: 0; padding: 0; border: 0 solid transparent;
+  font: inherit; line-height: inherit; color: inherit; letter-spacing: inherit;
+  text-decoration: none; text-transform: none; text-indent: 0; vertical-align: baseline;
+  float: none; list-style: none; text-shadow: none;
+}
+.e10-portal-root ul, .e10-portal-root ol, .e10-portal-root li { list-style: none; }
+.e10-portal-root table { border-collapse: collapse; border-spacing: 0; }
+.e10-portal-root a { color: inherit; text-decoration: none; cursor: pointer; }
+.e10-portal-root button,
+.e10-portal-root input {
+  -webkit-appearance: none; appearance: none; background: transparent; border-radius: 0; box-shadow: none;
+  outline: none; height: auto; width: auto; min-width: 0; max-width: none; text-align: inherit; cursor: pointer;
+}
+.e10-portal-root input { cursor: text; }
+.e10-portal-root svg { display: inline-block; vertical-align: middle; overflow: hidden; max-width: none; }
+.e10-portal-root mark { background: transparent; color: inherit; }
+.e10-portal-root [role="button"]:focus-visible,
+.e10-portal-root button:focus-visible { outline: 2px solid #2f6bff; outline-offset: 2px; }
+
+/* ---------- 2. 根容器 & 设计变量 ---------- */
+.e10-portal-root {
+  --ep-primary: #2f6bff; --ep-primary-2: #5b8cff; --ep-success: #12b886; --ep-warn: #f59f00;
+  --ep-danger: #f03e3e; --ep-purple: #7048e8;
+  --ep-text: #1f2a44; --ep-text-2: #5b6478; --ep-text-3: #8a94a6; --ep-line: #e8edf5;
+  --ep-bg: #f3f6fb; --ep-card: #ffffff; --ep-radius: 14px;
+  --ep-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 6px 20px rgba(31, 53, 99, .06);
+  position: relative; display: block; width: 100%; min-width: 0; margin: 0; padding: 18px;
+  background: var(--ep-bg); border: 0; border-radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px; font-weight: 400; font-style: normal; line-height: 1.5; letter-spacing: normal;
+  color: var(--ep-text); text-align: left; white-space: normal; word-break: normal; overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; isolation: isolate;
+}
+.e10-portal-root .ep-boot { padding: 40px 0; text-align: center; color: var(--ep-text-3); font-size: 13px; }
+.e10-portal-root .ep-card {
+  background: var(--ep-card); border: 1px solid var(--ep-line); border-radius: var(--ep-radius);
+  box-shadow: var(--ep-shadow); animation: e10p-in .5s ease backwards;
+}
+
+/* ---------- 3. 问候头部 ---------- */
+.e10-portal-root .ep-hero {
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 22px 26px; border-radius: var(--ep-radius); color: #fff;
+  background:
+    radial-gradient(circle at 88% -30%, rgba(255, 255, 255, .30), transparent 46%),
+    radial-gradient(circle at 6% 130%, rgba(110, 200, 255, .38), transparent 52%),
+    linear-gradient(120deg, #1b3bb5 0%, #2f6bff 56%, #4f8dff 100%);
+  box-shadow: 0 12px 30px -8px rgba(47, 107, 255, .45);
+}
+.e10-portal-root .ep-hero::before {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 75%); mask-image: linear-gradient(90deg, transparent 20%, #000 75%);
+}
+.e10-portal-root .ep-hero-main, .e10-portal-root .ep-weather { position: relative; z-index: 1; }
+.e10-portal-root .ep-hero-eyebrow { font-size: 12px; letter-spacing: 1px; opacity: .78; }
+.e10-portal-root .ep-hero-title { margin-top: 4px; font-size: 24px; font-weight: 600; line-height: 1.3; }
+.e10-portal-root .ep-hero-sub { margin-top: 6px; font-size: 13px; opacity: .86; }
+.e10-portal-root .ep-hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.e10-portal-root .ep-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .18); font-size: 12px;
+}
+.e10-portal-root .ep-chip b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.e10-portal-root .ep-weather {
+  flex: none; display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 14px;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .24);
+}
+.e10-portal-root .ep-weather-ico { width: 52px; height: 52px; display: block; overflow: visible; }
+.e10-portal-root .ep-weather-temp { font-size: 30px; font-weight: 300; line-height: 1.1; }
+.e10-portal-root .ep-weather-desc { font-size: 12px; opacity: .88; white-space: nowrap; }
+.e10-portal-root .ep-clock {
+  margin-left: 6px; padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, .28);
+  font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+/* ---------- 4. KPI 卡片 ---------- */
+.e10-portal-root .ep-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.e10-portal-root .ep-kpi {
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 16px 18px; transition: transform .2s ease, box-shadow .2s ease;
+}
+.e10-portal-root .ep-kpi::before {
+  content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; background: var(--k);
+}
+.e10-portal-root .ep-kpi:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(16, 24, 40, .05), 0 14px 30px -10px rgba(31, 53, 99, .22); }
+.e10-portal-root .ep-kpi-info { min-width: 0; }
+.e10-portal-root .ep-kpi-label { font-size: 13px; color: var(--ep-text-2); white-space: nowrap; }
+.e10-portal-root .ep-kpi-value { margin-top: 4px; font-size: 26px; font-weight: 650; line-height: 1.2; color: var(--ep-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.e10-portal-root .ep-kpi-unit { margin-left: 4px; font-size: 13px; font-weight: 400; color: var(--ep-text-3); }
+.e10-portal-root .ep-kpi-foot { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--ep-text-3); white-space: nowrap; }
+.e10-portal-root .ep-kpi-trend { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 12px; line-height: 20px; font-weight: 500; }
+.e10-portal-root .ep-kpi-trend.is-good { color: #0c8f68; background: #e6f8f1; }
+.e10-portal-root .ep-kpi-trend.is-bad { color: #d6336c; background: #fdeef3; }
+.e10-portal-root .ep-kpi-viz { flex: none; display: block; width: 112px; height: 44px; overflow: visible; }
+.e10-portal-root .ep-kpi-ring { flex: none; display: block; width: 66px; height: 66px; overflow: visible; }
+.e10-portal-root .ep-ring-arc { animation: e10p-ring 1.1s cubic-bezier(.2, .8, .2, 1) backwards; }
+.e10-portal-root .ep-ring-text { font-size: 13px; font-weight: 600; fill: #1f2a44; }
+
+/* ---------- 5. 主体栅格 & 面板 ---------- */
+.e10-portal-root .ep-main { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.e10-portal-root .ep-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.e10-portal-root .ep-panel { padding: 16px 18px; min-width: 0; }
+.e10-portal-root .ep-panel-hd { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 12px; margin-bottom: 12px; }
+.e10-portal-root .ep-panel-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ep-text); white-space: nowrap; }
+.e10-portal-root .ep-panel-title::before {
+  content: ""; width: 4px; height: 15px; border-radius: 2px; background: linear-gradient(180deg, var(--ep-primary), #8fb0ff);
+}
+.e10-portal-root .ep-hd-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.e10-portal-root .ep-link { font-size: 12px; color: var(--ep-text-3); cursor: pointer; transition: color .15s; white-space: nowrap; }
+.e10-portal-root .ep-link:hover { color: var(--ep-primary); }
+
+/* ---------- 6. 待办审批中心 ---------- */
+.e10-portal-root .ep-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: #f0f3f9; }
+.e10-portal-root .ep-tab {
+  display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 8px; font-size: 13px; line-height: 22px;
+  color: var(--ep-text-2); transition: background .15s, color .15s; white-space: nowrap;
+}
+.e10-portal-root .ep-tab:hover { color: var(--ep-primary); }
+.e10-portal-root .ep-tab.is-active { background: #fff; color: var(--ep-primary); font-weight: 600; box-shadow: 0 1px 3px rgba(16, 24, 40, .12); }
+.e10-portal-root .ep-tab-count { margin-left: 6px; padding: 0 6px; border-radius: 999px; background: #e3eaff; color: var(--ep-primary); font-size: 11px; line-height: 16px; font-weight: 600; }
+.e10-portal-root .ep-search { position: relative; display: block; width: 210px; max-width: 100%; }
+.e10-portal-root .ep-search input {
+  display: block; width: 100%; height: 32px; padding: 0 10px 0 32px; border: 1px solid var(--ep-line); border-radius: 8px;
+  background: #f8fafd; font-size: 13px; line-height: 30px; color: var(--ep-text); transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.e10-portal-root .ep-search input::placeholder { color: #a6aec0; }
+.e10-portal-root .ep-search input:focus { border-color: var(--ep-primary); background: #fff; box-shadow: 0 0 0 3px rgba(47, 107, 255, .12); }
+.e10-portal-root .ep-search svg { position: absolute; left: 10px; top: 9px; width: 14px; height: 14px; color: var(--ep-text-3); pointer-events: none; }
+.e10-portal-root .ep-todo-list { display: flex; flex-direction: column; min-height: 120px; }
+.e10-portal-root .ep-todo {
+  display: flex; align-items: center; gap: 12px; padding: 11px 10px; margin: 0 -10px; border-radius: 10px;
+  border-bottom: 1px dashed var(--ep-line); cursor: pointer; transition: background .15s;
+}
+.e10-portal-root .ep-todo:last-child { border-bottom-color: transparent; }
+.e10-portal-root .ep-todo:hover { background: #f5f8ff; }
+.e10-portal-root .ep-avatar {
+  flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%;
+  color: #fff; font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35);
+}
+.e10-portal-root .ep-todo-main { flex: 1; min-width: 0; }
+.e10-portal-root .ep-todo-title { font-size: 14px; color: var(--ep-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.e10-portal-root .ep-todo-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 3px; font-size: 12px; color: var(--ep-text-3); }
+.e10-portal-root .ep-amount { color: var(--ep-text-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.e10-portal-root .ep-badge {
+  display: inline-block; margin-right: 8px; padding: 0 6px; border-radius: 4px; border: 1px solid transparent;
+  font-size: 11px; line-height: 18px; font-weight: 500; vertical-align: 1px;
+}
+.e10-portal-root .ep-badge.is-high { color: #e03131; background: #fff0f0; border-color: #ffd5d5; }
+.e10-portal-root .ep-badge.is-mid { color: #e67700; background: #fff7e6; border-color: #ffe2b3; }
+.e10-portal-root .ep-badge.is-low { color: #5b6478; background: #f1f4f9; border-color: #e3e8f0; }
+.e10-portal-root .ep-todo-side { flex: none; display: flex; align-items: center; gap: 12px; }
+.e10-portal-root .ep-todo-time { font-size: 12px; color: var(--ep-text-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.e10-portal-root .ep-btn {
+  display: inline-block; height: 28px; padding: 0 14px; border-radius: 7px; background: var(--ep-primary); color: #fff;
+  font-size: 12px; line-height: 28px; font-weight: 500; white-space: nowrap; transition: background .15s, transform .15s;
+}
+.e10-portal-root .ep-btn:hover { background: #1f57e6; }
+.e10-portal-root .ep-btn:active { transform: scale(.96); }
+.e10-portal-root .ep-status { font-size: 12px; color: var(--ep-success); white-space: nowrap; }
+.e10-portal-root .ep-status.is-cc { color: var(--ep-text-3); }
+.e10-portal-root .ep-mark { background: #fff1a8; color: inherit; border-radius: 2px; }
+.e10-portal-root .ep-empty { padding: 30px 0; text-align: center; color: var(--ep-text-3); font-size: 13px; }
+.e10-portal-root .ep-empty svg { display: block; width: 28px; height: 28px; margin: 0 auto 8px; color: #c3cad8; }
+
+/* ---------- 7. 部门季度业绩图 ---------- */
+.e10-portal-root .ep-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: -2px 0 6px; font-size: 12px; color: var(--ep-text-2); }
+.e10-portal-root .ep-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.e10-portal-root .ep-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.e10-portal-root .ep-legend i.is-target { width: 16px; height: 0; border-radius: 0; border-top: 2px dashed var(--ep-warn); }
+.e10-portal-root .ep-chart-wrap { position: relative; }
+.e10-portal-root .ep-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.e10-portal-root .ep-grid-line { stroke: #edf1f7; stroke-width: 1; }
+.e10-portal-root .ep-axis-label { font-size: 11px; fill: #8a94a6; }
+.e10-portal-root .ep-axis-x { font-size: 12px; fill: #5b6478; }
+.e10-portal-root .ep-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: e10p-grow .8s cubic-bezier(.2, .8, .2, 1) backwards; pointer-events: none; }
+.e10-portal-root .ep-bar-val { font-size: 11px; font-weight: 600; fill: #5b6478; pointer-events: none; }
+.e10-portal-root .ep-hit { fill: transparent; cursor: pointer; transition: fill .15s; }
+.e10-portal-root .ep-hit:hover, .e10-portal-root .ep-hit.is-on { fill: rgba(47, 107, 255, .06); }
+.e10-portal-root .ep-target-line { fill: none; stroke: #f59f00; stroke-width: 2; stroke-dasharray: 6 5; pointer-events: none; }
+.e10-portal-root .ep-target-dot { fill: #fff; stroke: #f59f00; stroke-width: 2; pointer-events: none; }
+.e10-portal-root .ep-tip {
+  position: absolute; left: 0; top: 0; z-index: 5; min-width: 168px; padding: 10px 12px; border-radius: 10px;
+  background: rgba(20, 30, 55, .94); color: #fff; font-size: 12px; line-height: 1.6; pointer-events: none;
+  box-shadow: 0 10px 28px rgba(16, 24, 40, .28); opacity: 0; transform: translate(-50%, -100%) translateY(-4px); transition: opacity .12s;
+}
+.e10-portal-root .ep-tip.is-show { opacity: 1; }
+.e10-portal-root .ep-tip-title { margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+.e10-portal-root .ep-tip-row { display: flex; align-items: center; gap: 6px; }
+.e10-portal-root .ep-tip-row i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+.e10-portal-root .ep-tip-row b { margin-left: auto; padding-left: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.e10-portal-root .ep-tip-row b.is-good { color: #63e6be; }
+.e10-portal-root .ep-tip-row b.is-bad { color: #ffa8a8; }
+.e10-portal-root .ep-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.e10-portal-root .ep-sum-item { padding: 10px 12px; border-radius: 10px; background: #f6f8fc; min-width: 0; }
+.e10-portal-root .ep-sum-label { font-size: 12px; color: var(--ep-text-3); white-space: nowrap; }
+.e10-portal-root .ep-sum-val { margin-top: 2px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.e10-portal-root .ep-sum-val.is-good { color: #0c8f68; }
+.e10-portal-root .ep-sum-val.is-bad { color: #d6336c; }
+
+/* ---------- 8. 公司公告 / 新闻 ---------- */
+.e10-portal-root .ep-notice { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f3f8; cursor: pointer; }
+.e10-portal-root .ep-notice:last-child { border-bottom-color: transparent; padding-bottom: 2px; }
+.e10-portal-root .ep-notice:hover .ep-notice-title { color: var(--ep-primary); }
+.e10-portal-root .ep-notice-tag { flex: none; margin-top: 1px; padding: 0 6px; border-radius: 4px; font-size: 11px; line-height: 19px; font-weight: 500; }
+.e10-portal-root .ep-notice-main { flex: 1; min-width: 0; }
+.e10-portal-root .ep-notice-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font-size: 13px; line-height: 1.55; color: var(--ep-text); transition: color .15s;
+}
+.e10-portal-root .ep-pin { display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 3px; background: #ff6b6b; color: #fff; font-size: 10px; line-height: 16px; vertical-align: 1px; }
+.e10-portal-root .ep-new-dot { display: inline-block; width: 6px; height: 6px; margin-left: 6px; border-radius: 50%; background: var(--ep-danger); vertical-align: 2px; box-shadow: 0 0 0 3px rgba(240, 62, 62, .15); }
+.e10-portal-root .ep-notice-meta { margin-top: 2px; font-size: 12px; color: var(--ep-text-3); }
+
+/* ---------- 9. 快捷应用九宫格 ---------- */
+.e10-portal-root .ep-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.e10-portal-root .ep-app {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 4px 10px;
+  border-radius: 12px; cursor: pointer; transition: background .15s, transform .15s;
+}
+.e10-portal-root .ep-app:hover { background: #f5f8ff; transform: translateY(-2px); }
+.e10-portal-root .ep-app-ico {
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 13px; color: #fff;
+  background: var(--c); box-shadow: 0 8px 16px -8px var(--c), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.e10-portal-root .ep-app-ico svg { display: block; width: 22px; height: 22px; }
+.e10-portal-root .ep-app-name { font-size: 12px; color: var(--ep-text-2); white-space: nowrap; }
+.e10-portal-root .ep-app-badge {
+  position: absolute; top: 6px; left: 50%; margin-left: 12px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  background: var(--ep-danger); color: #fff; border: 2px solid #fff; font-size: 10px; line-height: 14px; text-align: center; font-weight: 600;
+}
+
+/* ---------- 10. 日程提醒 ---------- */
+.e10-portal-root .ep-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 14px; }
+.e10-portal-root .ep-day { display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: 10px; font-size: 11px; color: var(--ep-text-3); }
+.e10-portal-root .ep-day b { margin-top: 2px; font-size: 15px; font-weight: 600; color: var(--ep-text); font-variant-numeric: tabular-nums; }
+.e10-portal-root .ep-day.is-today { background: linear-gradient(160deg, #2f6bff, #5b8cff); color: rgba(255, 255, 255, .85); box-shadow: 0 6px 14px -6px rgba(47, 107, 255, .7); }
+.e10-portal-root .ep-day.is-today b { color: #fff; }
+.e10-portal-root .ep-sched-list { position: relative; }
+.e10-portal-root .ep-sched { position: relative; display: flex; gap: 12px; padding-bottom: 10px; cursor: pointer; }
+.e10-portal-root .ep-sched:last-child { padding-bottom: 0; }
+.e10-portal-root .ep-sched-time { flex: none; width: 42px; padding-top: 8px; font-size: 12px; font-weight: 600; color: var(--ep-text-2); font-variant-numeric: tabular-nums; }
+.e10-portal-root .ep-sched-body {
+  flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px; background: #f6f8fc; border-left: 3px solid var(--c); transition: background .15s;
+}
+.e10-portal-root .ep-sched:hover .ep-sched-body { background: #eef3ff; }
+.e10-portal-root .ep-sched-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--ep-text); }
+.e10-portal-root .ep-sched-title span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.e10-portal-root .ep-sched-place { margin-top: 2px; font-size: 12px; color: var(--ep-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.e10-portal-root .ep-sched-flag { flex: none; margin-left: auto; padding: 0 6px; border-radius: 4px; font-size: 10px; line-height: 17px; font-weight: 600; }
+.e10-portal-root .ep-sched.is-next .ep-sched-flag { background: #e3eaff; color: var(--ep-primary); }
+.e10-portal-root .ep-sched.is-now .ep-sched-flag { background: #e6f8f1; color: #0c8f68; }
+.e10-portal-root .ep-sched.is-past { opacity: .5; }
+
+/* ---------- 11. 页脚 & Toast ---------- */
+.e10-portal-root .ep-foot { margin-top: 14px; text-align: center; font-size: 12px; color: #a6aec0; }
+.e10-portal-root .ep-toast {
+  position: absolute; left: 50%; top: 16px; z-index: 20; display: flex; align-items: flex-start; gap: 12px;
+  width: 440px; max-width: calc(100% - 32px); padding: 12px 14px; border-radius: 12px; background: #fff;
+  border: 1px solid var(--ep-line); box-shadow: 0 16px 40px -8px rgba(16, 24, 40, .28);
+  opacity: 0; pointer-events: none; transform: translate(-50%, -10px); transition: opacity .22s ease, transform .22s ease;
+}
+.e10-portal-root .ep-toast.is-show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.e10-portal-root .ep-toast-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; }
+.e10-portal-root .ep-toast-ico svg { width: 16px; height: 16px; display: block; }
+.e10-portal-root .ep-toast-ico.is-ok { background: #e6f8f1; color: var(--ep-success); }
+.e10-portal-root .ep-toast-ico.is-info { background: #e8efff; color: var(--ep-primary); }
+.e10-portal-root .ep-toast-body { flex: 1; min-width: 0; }
+.e10-portal-root .ep-toast-title { font-size: 14px; font-weight: 600; color: var(--ep-text); }
+.e10-portal-root .ep-toast-desc { margin-top: 2px; font-size: 12px; line-height: 1.6; color: var(--ep-text-2); }
+.e10-portal-root .ep-toast-x { flex: none; width: 22px; height: 22px; border-radius: 6px; color: var(--ep-text-3); font-size: 16px; line-height: 22px; text-align: center; }
+.e10-portal-root .ep-toast-x:hover { background: #f1f4f9; color: var(--ep-text); }
+
+/* ---------- 12. 自适应（由 JS ResizeObserver 写入 data-ep-size，按组件自身宽度而非视口） ---------- */
+.e10-portal-root[data-ep-size="md"] .ep-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.e10-portal-root[data-ep-size="md"] .ep-main { grid-template-columns: minmax(0, 1fr); }
+.e10-portal-root[data-ep-size="sm"] { padding: 12px; }
+.e10-portal-root[data-ep-size="sm"] .ep-hero { flex-direction: column; align-items: flex-start; padding: 18px; }
+.e10-portal-root[data-ep-size="sm"] .ep-weather { width: 100%; }
+.e10-portal-root[data-ep-size="sm"] .ep-kpis { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.e10-portal-root[data-ep-size="sm"] .ep-main { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.e10-portal-root[data-ep-size="sm"] .ep-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.e10-portal-root[data-ep-size="sm"] .ep-search { width: 100%; }
+.e10-portal-root[data-ep-size="sm"] .ep-todo-time { display: none; }
+
+/* ---------- 13. 动画（名称带 e10p- 前缀，避免与宿主冲突） ---------- */
+@keyframes e10p-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes e10p-grow { from { transform: scaleY(0); } }
+@keyframes e10p-ring { from { stroke-dashoffset: var(--ep-c); } }
+@media (prefers-reduced-motion: reduce) {
+  .e10-portal-root *, .e10-portal-root *::before, .e10-portal-root *::after { animation: none !important; transition: none !important; }
+}
